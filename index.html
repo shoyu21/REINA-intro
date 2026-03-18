@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>REINA — Phase 2 Expert Consultation</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0a0f1a;font-family:'IBM Plex Sans',system-ui,sans-serif;color:#e4e8f0}
+
+.pw{font-family:'IBM Plex Sans',system-ui,sans-serif}
+.pf{background:#0e1520;border-radius:14px;overflow:hidden;border:0.5px solid rgba(255,255,255,0.06)}
+
+/* Slides */
+.sl{display:none;padding:2rem 1.75rem 1.5rem;min-height:400px;flex-direction:column;animation:fi 0.24s ease}
+.sl.show{display:flex}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* Typography */
+.ey{font-size:10px;letter-spacing:0.12em;color:#2d5080;text-transform:uppercase;margin-bottom:0.55rem;font-weight:500}
+.sh{font-size:18px;font-weight:500;color:#e4e8f0;line-height:1.35;margin-bottom:0.9rem}
+.sm{font-size:12px;color:#3a6080;line-height:1.6}
+
+/* Cards */
+.dc{background:#121c2e;border:0.5px solid rgba(255,255,255,0.06);border-radius:10px;padding:0.75rem 1rem;margin-bottom:0.45rem}
+.dc-t{font-size:13px;font-weight:500;color:#c8d4e8;margin-bottom:2px}
+.dc-s{font-size:12px;color:#4a6a8a;line-height:1.45}
+
+/* Highlight box */
+.ta-box{border-left:2px solid #2D8AE8;padding:0.7rem 0.9rem;background:rgba(45,138,232,0.07);border-radius:0 8px 8px 0;margin-bottom:0.45rem}
+.ta-t{font-size:13px;color:#5CAFF0;line-height:1.5}
+
+/* Grids */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:0.55rem}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:0.6rem}
+
+/* Picker cards (domain/stage select) */
+.pc{background:#121c2e;border:0.5px solid rgba(255,255,255,0.07);border-radius:8px;padding:7px 9px;cursor:pointer;transition:border-color 0.18s,background 0.18s}
+.pc:hover{background:#162234;border-color:rgba(255,255,255,0.13)}
+.pc.act{border-color:#2D8AE8;background:#0f1e30}
+.pc-n{font-size:11px;font-weight:600;color:#c4cede;margin-bottom:2px}
+.pc-s{font-size:10px}
+
+/* Status colours */
+.sg{color:#1D9E75}.sa{color:#EF9F27}.sr{color:#E24B4A}
+
+/* Detail panel */
+.dpan{background:#0f1e30;border:0.5px solid rgba(45,138,232,0.2);border-radius:8px;padding:0.7rem 0.9rem;margin-bottom:0.55rem;min-height:56px;transition:all 0.2s}
+.dpan-t{font-size:11px;font-weight:600;color:#5CAFF0;margin-bottom:3px}
+.dpan-d{font-size:12px;color:#4a7a9a;line-height:1.55}
+
+/* Decision trajectory */
+.wf{display:flex;align-items:center;gap:4px;margin:0.65rem 0 0.7rem;flex-wrap:wrap}
+.wn{flex:1;min-width:60px;background:#121c2e;border:0.5px solid rgba(255,255,255,0.07);border-radius:8px;padding:9px 7px;text-align:center;cursor:pointer;transition:border-color 0.18s,background 0.18s}
+.wn:hover,.wn.act{background:#0f1e30;border-color:#2D8AE8}
+.wn-t{font-size:10px;font-weight:600;color:#ccd4e4;margin-bottom:2px}
+.wn-s{font-size:9px;color:#2d4a60}
+.warr{font-size:11px;color:#1a3050;flex-shrink:0}
+
+/* Divider */
+.dv{height:0.5px;background:rgba(255,255,255,0.06);margin:0.7rem 0}
+
+/* Numbered rows */
+.nr{display:flex;align-items:flex-start;gap:12px;padding:8px 0;border-bottom:0.5px solid rgba(255,255,255,0.05)}
+.nr:last-child{border-bottom:none}
+.nrn{font-size:20px;font-weight:500;color:#1a3a5a;flex-shrink:0;min-width:20px;line-height:1.1}
+.nr-t{font-size:13px;font-weight:500;color:#c8d4e8;margin-bottom:2px}
+.nr-s{font-size:12px;color:#4a6a8a;line-height:1.4}
+
+/* REINA title display */
+.reina-d{font-family:'IBM Plex Mono',monospace;font-size:52px;font-weight:300;color:#e4e8f0;line-height:0.95;letter-spacing:-0.01em;margin-bottom:0.8rem}
+.reina-tag{font-size:11px;color:#2d5080;line-height:1.6;font-style:italic}
+
+/* Nav bar */
+.nav{display:flex;align-items:center;gap:8px;padding:0.8rem 1.75rem;border-top:0.5px solid rgba(255,255,255,0.05);background:#090e18}
+.navb{padding:6px 14px;background:transparent;border:0.5px solid rgba(255,255,255,0.1);border-radius:7px;cursor:pointer;font-size:13px;color:#4a6a8a;font-family:'IBM Plex Sans',system-ui,sans-serif}
+.navb:hover{background:rgba(255,255,255,0.04);color:#8aaac8}
+.navb:disabled{opacity:0.2;cursor:default;pointer-events:none}
+.navb.pri{border-color:rgba(45,138,232,0.35);color:#5CAFF0}
+.navb.pri:hover{background:rgba(45,138,232,0.07)}
+.ndots{display:flex;gap:5px;align-items:center;flex:1;justify-content:center}
+.ndot{width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,0.1);cursor:pointer;transition:all 0.2s}
+.ndot.on{background:#2D8AE8;transform:scale(1.6)}
+.ncnt{font-size:11px;color:#1e3a5a;min-width:28px;text-align:right}
+
+/* Speaker notes */
+.ntog{display:flex;align-items:center;gap:6px;padding:0.55rem 0.2rem 0;cursor:pointer;width:100%;background:none;border:none;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:12px;color:#2d5080}
+.ntog:hover{color:#4a7aaa}
+.npanel{display:none;margin-top:0.5rem;padding:0.85rem 1rem;background:#0a121e;border-radius:10px;border:0.5px solid rgba(255,255,255,0.06)}
+.npanel.open{display:block}
+.nlbl{font-size:10px;letter-spacing:0.06em;color:#2d5080;margin-bottom:0.45rem}
+.ntext{font-size:13px;color:#4a6a8a;line-height:1.7}
+.ntext p{margin-bottom:0.5rem}
+.ntext p:last-child{margin-bottom:0}
+
+/* Evidence tier badges */
+.badge{display:inline-block;font-size:9px;font-weight:600;letter-spacing:0.06em;padding:2px 6px;border-radius:4px;margin-right:4px;margin-bottom:2px;text-transform:uppercase}
+.badge-p{background:rgba(45,138,232,0.15);color:#5CAFF0;border:0.5px solid rgba(45,138,232,0.3)} /* Protocol */
+.badge-e{background:rgba(239,159,39,0.15);color:#EF9F27;border:0.5px solid rgba(239,159,39,0.3)} /* Evidence upgrade */
+.badge-c{background:rgba(147,51,234,0.15);color:#a78bfa;border:0.5px solid rgba(147,51,234,0.3)} /* Clinician judgement */
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="pw">
+<div class="pf" id="pf">
+
+<!-- SLIDE 1: Title -->
+<div class="sl show" id="s1">
+  <div style="flex:1;display:flex;flex-direction:column;justify-content:center;padding:0.5rem 0 1rem">
+    <div class="ey">NUHS EBP · MICU NUH Singapore</div>
+    <div class="reina-d">REINA</div>
+    <div style="font-size:13px;color:#2d5a8a;line-height:1.7;margin-bottom:1.75rem">
+      RRT Evidence-Based Integrated<br>Nursing &amp; Attending Support
+    </div>
+    <div class="dv" style="margin-top:0"></div>
+    <div style="font-size:13px;color:#2a4a6a;line-height:1.7;margin-top:0.7rem">A bedside decision support tool for CRRT prescription — built for MICU use by nurses, residents, and attending physicians.</div>
+    <div style="margin-top:1.25rem;font-size:11px;color:#1a3050">Phase 2 expert consultation · Thank you for your time</div>
+  </div>
+</div>
+
+<!-- SLIDE 2: What's built -->
+<div class="sl" id="s2">
+  <div class="ey">Phase 1 — deployed</div>
+  <div class="sh">Five taps. One prescription. Zero number entry.</div>
+  <div class="g2" style="margin-bottom:0.55rem">
+    <div class="dc" style="margin-bottom:0"><div class="dc-t">Tap 1 — Indication</div><div class="dc-s">Why start RRT? Multi-select, emergency signals flagged</div></div>
+    <div class="dc" style="margin-bottom:0"><div class="dc-t">Tap 2 — Haemodynamics</div><div class="dc-s">Stable / vasopressor-dependent / shocked / post-resus</div></div>
+    <div class="dc" style="margin-bottom:0"><div class="dc-t">Tap 3 — Bleeding risk</div><div class="dc-s">Low / moderate / high / HIT / hepatic failure</div></div>
+    <div class="dc" style="margin-bottom:0"><div class="dc-t">Tap 4 — Special context</div><div class="dc-s">ECMO, liver failure, sepsis, dysnatraemia… (skippable)</div></div>
+  </div>
+  <div class="dc"><div class="dc-t">Tap 5 — Weight</div><div class="dc-s">Range bands (&lt;60 / 60–75 / &gt;75 kg) or exact entry — still a choice, not a form field</div></div>
+  <div class="ta-box"><div class="ta-t">Output: modality, anticoagulation, filter, prescribed dose, fluid ratios, and evidence rationale — in one screen.</div></div>
+  <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:0.5rem">
+    <span class="badge badge-p">MICU Protocol</span>
+    <span class="badge badge-e">REINA Upgrade</span>
+    <span class="badge badge-c">Clinician's Judgement</span>
+  </div>
+  <div class="sm">Three-tier evidence labelling on every recommendation. Protocol steps are blue. Evidence-upgraded guidance is amber. Situations needing clinical override are purple.</div>
+</div>
+
+<!-- SLIDE 3: Why this consultation -->
+<div class="sl" id="s3">
+  <div class="ey">Why this consultation</div>
+  <div class="sh">Protocol lookup is fast.<br>But it doesn't think about <em>this</em> patient.</div>
+  <div class="dc"><div class="dc-t">The protocol applies to the average patient</div><div class="dc-s">CRRT decisions are driven by combinations — fluid status, haemodynamics, comorbidities, circuit tolerance. Protocol v6 cannot individualise. REINA can, if it knows how you think.</div></div>
+  <div class="dc"><div class="dc-t">Evidence exists but is not synthesised at the bedside</div><div class="dc-s">RENAL, STARRT-AKI, AKIKI, IVOIRE — literature is definitive on some questions, silent on others. REINA is building a GRADE-style evidence engine. Your expertise fills the remaining gaps.</div></div>
+  <div class="dc"><div class="dc-t">Reasoning varies between consultants</div><div class="dc-s">Same patient, different attending — potentially a different prescription. Phase 2 makes senior clinical logic visible, consistent, and teachable at the bedside.</div></div>
+  <div class="dc"><div class="dc-t">A platform to study our practice</div><div class="dc-s">Track decisions against outcomes. Understand what works in our MICU specifically. Build local evidence where RCTs don't exist.</div></div>
+</div>
+
+<!-- SLIDE 4: CRRT decision trajectory (interactive) -->
+<div class="sl" id="s4">
+  <div class="ey">CRRT decision trajectory — tap each stage</div>
+  <div class="sh">The full CRRT decision arc</div>
+  <div class="wf">
+    <div class="wn" onclick="setStage(0)" id="wn0"><div class="wn-t">Initiation</div><div class="wn-s">Start or wait?</div></div>
+    <div class="warr">→</div>
+    <div class="wn" onclick="setStage(1)" id="wn1"><div class="wn-t">Modality</div><div class="wn-s">CVVHDF/D/SCUF</div></div>
+    <div class="warr">→</div>
+    <div class="wn" onclick="setStage(2)" id="wn2"><div class="wn-t">Dose</div><div class="wn-s">ml/kg/h target</div></div>
+    <div class="warr">→</div>
+    <div class="wn" onclick="setStage(3)" id="wn3"><div class="wn-t">Anticoag</div><div class="wn-s">Citrate/Hep/None</div></div>
+    <div class="warr">→</div>
+    <div class="wn" onclick="setStage(4)" id="wn4"><div class="wn-t">Filter</div><div class="wn-s">Oxiris / M100</div></div>
+    <div class="warr">→</div>
+    <div class="wn" onclick="setStage(5)" id="wn5"><div class="wn-t">Monitoring</div><div class="wn-s">Targets &amp; labs</div></div>
+    <div class="warr">→</div>
+    <div class="wn" onclick="setStage(6)" id="wn6"><div class="wn-t">Stop / Step</div><div class="wn-s">Discontinuation</div></div>
+  </div>
+  <div class="dpan" id="stagepan">
+    <div class="dpan-t" id="st-t">Tap a stage above</div>
+    <div class="dpan-d" id="st-d">Each stage has specific decision criteria, bedside signals, and failure pathways. This consultation captures your reasoning across all seven — the gaps in red are where your expertise matters most.</div>
+  </div>
+  <div class="dv" style="margin-bottom:0.3rem"></div>
+  <div class="sm">"What drives this decision for this specific patient, and why?"</div>
+</div>
+
+<!-- SLIDE 5: Domain landscape -->
+<div class="sl" id="s5">
+  <div class="ey">Evidence coverage — tap any domain</div>
+  <div class="sh">9 decision domains · current status</div>
+  <div class="g3">
+    <div class="pc" onclick="setDom(0)" id="d0"><div class="pc-n">A · Indication</div><div class="pc-s sa">Partial</div></div>
+    <div class="pc" onclick="setDom(1)" id="d1"><div class="pc-n">B · Timing</div><div class="pc-s sa">Partial</div></div>
+    <div class="pc" onclick="setDom(2)" id="d2"><div class="pc-n">C · Modality</div><div class="pc-s sa">Partial</div></div>
+    <div class="pc" onclick="setDom(3)" id="d3"><div class="pc-n">D · Dose</div><div class="pc-s sg">Covered</div></div>
+    <div class="pc" onclick="setDom(4)" id="d4"><div class="pc-n">E · Anticoag</div><div class="pc-s sa">Partial</div></div>
+    <div class="pc" onclick="setDom(5)" id="d5"><div class="pc-n">F · Filter</div><div class="pc-s sr">Input needed</div></div>
+    <div class="pc" onclick="setDom(6)" id="d6"><div class="pc-n">G · Fluid Bal.</div><div class="pc-s sa">Partial</div></div>
+    <div class="pc" onclick="setDom(7)" id="d7"><div class="pc-n">H · Monitoring</div><div class="pc-s sa">Partial</div></div>
+    <div class="pc" onclick="setDom(8)" id="d8"><div class="pc-n">I · Stop / Step</div><div class="pc-s sr">Not built yet</div></div>
+  </div>
+  <div class="dpan" id="dompan">
+    <div class="dpan-t" id="dom-t">Tap a domain above</div>
+    <div class="dpan-d" id="dom-d">Green domains are built with evidence. Amber are protocol-based but need evidence validation. Red are Phase 2 — your reasoning becomes the clinical logic.</div>
+  </div>
+  <div style="display:flex;gap:14px;font-size:11px;color:#2d4a60">
+    <span><span class="sg">●</span> Evidence-backed</span>
+    <span><span class="sa">●</span> Protocol-based</span>
+    <span><span class="sr">●</span> Input needed</span>
+  </div>
+</div>
+
+<!-- SLIDE 6: Today's agenda -->
+<div class="sl" id="s6">
+  <div class="ey">What we are doing today</div>
+  <div class="sh">Your reasoning becomes the algorithm.</div>
+  <div class="nr">
+    <div class="nrn">1</div>
+    <div>
+      <div class="nr-t">RRT initiation — when do you actually start?</div>
+      <div class="nr-s">Walk me through your decision: which signs make you start now vs watch and wait. Does your threshold shift with the clinical context?</div>
+    </div>
+  </div>
+  <div class="nr">
+    <div class="nrn">2</div>
+    <div>
+      <div class="nr-t">Anticoagulation — how do you choose?</div>
+      <div class="nr-s">Your decision logic between citrate, heparin, and no anticoagulation. What factors override the default? What are your citrate red lines?</div>
+    </div>
+  </div>
+  <div class="nr">
+    <div class="nrn">3</div>
+    <div>
+      <div class="nr-t">Filter selection — Oxiris or M100?</div>
+      <div class="nr-s">When do you reach for Oxiris? Is there a specific patient phenotype? How do you assess whether it's working?</div>
+    </div>
+  </div>
+  <div class="nr">
+    <div class="nrn">4</div>
+    <div>
+      <div class="nr-t">Dose — do you ever deviate, and why?</div>
+      <div class="nr-s">Protocol targets 25–35 mL/kg/h delivered. When do you go higher or lower, and what drives that call?</div>
+    </div>
+  </div>
+  <div class="nr">
+    <div class="nrn">5</div>
+    <div>
+      <div class="nr-t">Stopping and stepping down</div>
+      <div class="nr-s">How do you decide when CRRT is no longer needed? What's your process for transitioning to IHD or off RRT entirely?</div>
+    </div>
+  </div>
+  <div class="dv"></div>
+  <div class="sm">Structured question set follows. No right answers — capturing how you actually think and practice at the bedside.</div>
+</div>
+
+<!-- NAV -->
+<div class="nav">
+  <button class="navb" id="pb" onclick="nav(-1)">← Back</button>
+  <div class="ndots" id="dr"></div>
+  <span class="ncnt" id="cnt">1 / 6</span>
+  <button class="navb pri" id="nb" onclick="nav(1)">Next →</button>
+</div>
+</div>
+
+<!-- Speaker notes toggle -->
+<button class="ntog" id="ntog" onclick="toggleNotes()">
+  <span id="narr" style="font-size:10px">▶</span>
+  <span id="nlbl">Speaker notes</span>
+</button>
+<div class="npanel" id="npanel">
+  <div class="nlbl">SCRIPT</div>
+  <div class="ntext" id="ntext"></div>
+</div>
+</div>
+
+<script>
+// ── Stage data (CRRT trajectory) ──────────────────────────────────────
+const stageData = [
+  {
+    t: "Initiation — start now or watchful waiting?",
+    d: "STARRT-AKI, AKIKI, AKIKI-2, IDEAL-ICU: watchful waiting avoids RRT in ~38% of patients with no mortality penalty, but delay past 72h oliguria or rising BUN increases mortality. REINA currently implements a 'sweet spot' framework — urgent indications (K⁺ ≥6.5, pH <7.15, refractory pulmonary oedema) trigger immediate start; borderline cases prompt explicit watchful waiting with a 12–24h reassessment window. The biggest gap: how you personally weight multiple marginal criteria simultaneously."
+  },
+  {
+    t: "Modality — CVVHDF, CVVHD, or SCUF?",
+    d: "REINA defaults to CVVHDF for most patients (diffusion + convection, better middle-molecule clearance). CVVHD for pure electrolyte/acidosis control. SCUF for isolated volume management without solute clearance needs. Modality selection logic currently relies on Protocol v6 — evidence validation for this domain (Q4.1) is pending. Your bedside criteria for choosing are not yet captured."
+  },
+  {
+    t: "Dose — prescribed vs delivered, and when to deviate",
+    d: "RENAL and ATN are definitive: 40 vs 25 mL/kg/h shows no mortality benefit. REINA targets 25–35 mL/kg/h prescribed (≈20–25 mL/kg/h delivered after ~72% efficiency). No subgroup — including sepsis — benefits from higher dose (IVOIRE). The deviation question — obesity, rhabdomyolysis, drug clearance needs — is still evidence-thin. This is where your clinical override matters."
+  },
+  {
+    t: "Anticoagulation — citrate, heparin, or none?",
+    d: "Citrate is REINA's default: regional anticoagulation protects the circuit without systemic bleeding risk. Contraindicated in liver failure (citrate metabolism impaired) — not in high bleeding risk per se. Heparin reserved for ECMO (already on systemic heparin). No-anticoagulation for cases where both are contraindicated. Evidence query Q3.1 (citrate vs heparin RCTs) is still pending. Your decision criteria — especially for edge cases — are the target of this session."
+  },
+  {
+    t: "Filter — Oxiris vs M100",
+    d: "M100 is the standard filter (high-flux polysulfone). Oxiris has an endotoxin-adsorbing outer layer and is indicated for sepsis/endotoxaemia, LPS-mediated shock, or severe systemic inflammatory response. Evidence query Q5.1 is pending — REINA's Oxiris logic is currently protocol-only (sepsis context flag triggers Oxiris suggestion). Your trigger criteria and monitoring endpoints are precisely what's missing."
+  },
+  {
+    t: "Monitoring — targets, frequency, and titration signals",
+    d: "Protocol v6 monitoring charts are implemented for citrate and non-citrate pathways (iCa²⁺ pre/post-filter, Mg²⁺, K⁺, pH trends). What's missing: your decision logic for *when* to escalate monitoring, what iCa²⁺ trend signals impending citrate accumulation before the ratio crosses threshold, and how you titrate in real time."
+  },
+  {
+    t: "Discontinuation and step-down — when is CRRT done?",
+    d: "This domain is entirely unbuilt in REINA. No evidence-based module exists for: when to trial off CRRT, how to test for renal recovery (urine output target, creatinine trend), and when to transition to IHD vs discontinue entirely. This is the largest single gap. Your clinical reasoning here is the source of truth for Phase 2."
+  }
+];
+
+// ── Domain data (evidence coverage landscape) ─────────────────────────
+const domData = [
+  {
+    t: "A · Indication — evidence-integrated, partial",
+    d: "Emergency indications (K⁺ ≥6.5, pH <7.15, uraemic encephalopathy, refractory pulmonary oedema) are built from Protocol v6 and KDIGO criteria. Relative indications (oliguria, moderate hyperkalaemia, BUN trend) are partially implemented. What's missing: weighting of multiple simultaneous marginal criteria, and local MICU thresholds that differ from published guidelines."
+  },
+  {
+    t: "B · Timing — evidence upgraded, partial",
+    d: "STARRT-AKI, AKIKI, AKIKI-2, IDEAL-ICU, ELAIN, and IPD meta-analysis are synthesised (Q2.1 complete). REINA implements a 'sweet spot' framework: watchful waiting is the default; urgent indications override. Gap: how to display and act on the time-sensitive reassessment — 'you chose to wait; reassess at 12h' is not yet a REINA workflow."
+  },
+  {
+    t: "C · Modality — protocol-based, partial",
+    d: "CVVHDF / CVVHD / SCUF logic exists and is tested (26 Playwright scenarios passing). Modality is selected by indication pattern and haemodynamic state. What's missing: evidence validation (Q4.1 CVVH vs CVVHDF vs CVVHD is pending), and your bedside criteria for situations where the default doesn't fit."
+  },
+  {
+    t: "D · Dose — fully evidence-backed",
+    d: "RENAL (NEJM 2009) and ATN (NEJM 2008) are synthesised (Q1.1 complete). 25–35 mL/kg/h prescribed targets 20–25 mL/kg/h delivered (~72% efficiency). No subgroup — including sepsis — benefits from higher dose (IVOIRE/Cochrane, Q1.2 complete). Obese patients (adjusted body weight), rhabdomyolysis, and drug-clearance adjustments are still evidence-pending (Q1.3–1.5)."
+  },
+  {
+    t: "E · Anticoagulation — protocol-corrected, partial",
+    d: "Logic corrected: citrate is appropriate for high bleeding risk (regional anticoagulation only, no systemic effect); contraindicated in liver failure, not in bleeding. ECMO → heparin (already on systemic anticoagulation). Evidence query Q3.1 (citrate vs heparin RCTs), Q3.2 (citrate in liver failure), Q3.3 (accumulation predictors), Q3.4 (ECMO+CRRT) all pending. Your decision criteria for the edge cases are the target."
+  },
+  {
+    t: "F · Filter — input needed",
+    d: "M100 vs Oxiris selection is currently a single protocol flag: sepsis context → suggest Oxiris. No evidence-based trigger criteria, no monitoring endpoints, no assessment of whether the filter is working. Evidence query Q5.1 pending. This is the highest-priority Phase 2 build — your clinical reasoning here becomes REINA's Oxiris decision logic."
+  },
+  {
+    t: "G · Fluid balance — partial",
+    d: "Dysnatraemia management panel is built: risk-stratified sodium correction targets (acute vs chronic), citrate sodium load warning for hypernatraemia risk. Ultrafiltration rate logic for fluid removal is partially implemented. What's missing: individualised UF targets based on haemodynamic tolerance and fluid overload percentage, and the 'how fast can I remove fluid in this patient?' decision."
+  },
+  {
+    t: "H · Monitoring — protocol-aligned, partial",
+    d: "Protocol v6 monitoring charts for citrate (iCa²⁺ pre/post, total:ionised ratio, Mg²⁺, citrate dose titration) and non-citrate pathways are implemented. Monitoring frequency is protocol-default. What's missing: your early-warning signals before thresholds are crossed, real-time titration logic, and what a concerning trend looks like before the numbers are formally abnormal."
+  },
+  {
+    t: "I · Discontinuation / step-down — not built yet",
+    d: "No REINA module exists for this domain. Renal recovery criteria, trial-off protocol, urine output targets, creatinine trend interpretation, and IHD transition criteria are all absent. This is the largest single Phase 2 gap. Evidence query Q7.1 (discontinuation criteria) and Q7.2 (transition to IHD) are pending. Your bedside decision process is the only source of truth right now."
+  }
+];
+
+// ── Speaker notes ──────────────────────────────────────────────────────
+const notes = [
+  `<p>"Thanks for making the time — I'll keep this to 20 minutes. Quick orientation, then I'll show you the live tool, and then we go through five structured questions."</p>
+   <p>"REINA is a bedside decision support tool for CRRT prescription that I've been building for our MICU. It runs in the browser, no install, no patient data stored — PDPA compliant by design."</p>
+   <p>"What I'm showing now is where we are and what Phase 2 is about — which is capturing how you actually think about CRRT decisions, so that reasoning becomes the logic layer of the tool."</p>`,
+
+  `<p>"Phase 1 is live. The core concept is five taps to a full CRRT prescription — indication, haemodynamics, bleeding risk, special context, weight. No number entry except weight if you want exact."</p>
+   <p>"The output is a complete prescription: modality, anticoagulation, filter, dose calculation, fluid ratios, and the clinical rationale for each choice — tagged by whether it comes from Protocol v6, upgraded evidence, or a situation requiring your clinical judgement."</p>
+   <p>"Three evidence tiers are labelled on every recommendation: blue for protocol, amber for evidence upgrade, purple for clinician override zones. The idea is that a junior can use it confidently, and a senior can see exactly where to apply their override."</p>`,
+
+  `<p>"So why this consultation? Phase 1 is fast — but fast isn't the same as individualised."</p>
+   <p>"Protocol v6 applies to the average patient on the average day. CRRT decisions in practice are driven by combinations of factors that the protocol can't weight — fluid status, haemodynamics, circuit tolerance, special populations. REINA can handle combinations, but only if it knows how you weight them."</p>
+   <p>"The evidence base is actually quite good on some questions — RENAL, STARRT-AKI, AKIKI — definitive, well-powered RCTs. But it's completely silent on others: filter selection, discontinuation, real-time titration. That's where your reasoning is the source of truth."</p>`,
+
+  `<p>"The full CRRT arc has seven stages — tap through them to see where REINA is and where the gaps are."</p>
+   <p>"The most important gaps for today: anticoag decision logic, filter selection, and discontinuation. These three together cover the biggest Phase 2 build."</p>
+   <p>"Once anticoag and filter logic are evidence-grounded, monitoring recommendations downstream become specific to the pathway chosen — which is the next layer of individualisation."</p>`,
+
+  `<p>"This is the evidence coverage map — nine domains. Tap each to see what's built and what's missing."</p>
+   <p>"Green means evidence-backed — dose is the only fully green domain right now, because RENAL and ATN are definitive. Amber means protocol-based but needing evidence validation. Red means Phase 2 — filter selection and discontinuation are the two reds."</p>
+   <p>"Whatever you tell me about how you approach these decisions at the bedside becomes the clinical logic for Phase 2. Your expertise sits exactly in those amber and red domains."</p>`,
+
+  `<p>"Five question areas today. I'll read the question, you talk, I take notes — or feel free to talk through a real case if that's easier."</p>
+   <p>"The questions are: initiation timing, anticoagulation selection, filter choice, dose deviation, and stopping. The filter and stopping questions are the most open — we have essentially nothing built for those yet."</p>
+   <p>"No right answers. I'm not testing you against RENAL. I'm capturing how you actually practice in this unit, with these patients, on these machines. Ready to see the live tool first?"</p>`
+];
+
+// ── State ──────────────────────────────────────────────────────────────
+let cur = 0, notesOpen = false;
+const slides = [...document.querySelectorAll('.sl')];
+const total = slides.length;
+const dr = document.getElementById('dr');
+
+slides.forEach((_, i) => {
+  const d = document.createElement('span');
+  d.className = 'ndot' + (i === 0 ? ' on' : '');
+  d.onclick = () => goTo(i);
+  dr.appendChild(d);
+});
+
+function setStage(i) {
+  document.querySelectorAll('.wn').forEach((n, j) => n.classList.toggle('act', j === i));
+  document.getElementById('st-t').textContent = stageData[i].t;
+  const dd = document.getElementById('st-d');
+  dd.textContent = stageData[i].d;
+  dd.style.color = '#6a9aba';
+}
+
+function setDom(i) {
+  document.querySelectorAll('.pc').forEach((n, j) => n.classList.toggle('act', j === i));
+  document.getElementById('dom-t').textContent = domData[i].t;
+  const dd = document.getElementById('dom-d');
+  dd.textContent = domData[i].d;
+  dd.style.color = '#6a9aba';
+}
+
+function toggleNotes() {
+  notesOpen = !notesOpen;
+  document.getElementById('npanel').classList.toggle('open', notesOpen);
+  document.getElementById('narr').textContent = notesOpen ? '▼' : '▶';
+  document.getElementById('nlbl').textContent = notesOpen ? 'Hide notes' : 'Speaker notes';
+}
+
+function setNotes(i) {
+  document.getElementById('ntext').innerHTML = notes[i];
+}
+
+function goTo(n) {
+  slides[cur].classList.remove('show');
+  dr.children[cur].classList.remove('on');
+  cur = n;
+  slides[cur].classList.add('show');
+  dr.children[cur].classList.add('on');
+  setNotes(cur);
+  document.getElementById('cnt').textContent = (cur + 1) + ' / ' + total;
+  document.getElementById('pb').disabled = cur === 0;
+  const nb = document.getElementById('nb');
+  nb.disabled = cur === total - 1;
+  nb.textContent = cur === total - 1 ? 'Done' : 'Next →';
+  window.scrollTo(0, 0);
+}
+
+function nav(d) {
+  if (cur + d >= 0 && cur + d < total) goTo(cur + d);
+}
+
+// Keyboard navigation
+document.addEventListener('keydown', e => {
+  if (['ArrowRight', 'ArrowDown'].includes(e.key)) nav(1);
+  if (['ArrowLeft', 'ArrowUp'].includes(e.key)) nav(-1);
+});
+
+// Touch/swipe navigation
+let tx = 0;
+const fr = document.getElementById('pf');
+fr.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+fr.addEventListener('touchend', e => {
+  const diff = tx - e.changedTouches[0].clientX;
+  if (Math.abs(diff) > 50) nav(diff > 0 ? 1 : -1);
+}, { passive: true });
+
+// Init
+setNotes(0);
+document.getElementById('pb').disabled = true;
+</script>
+</body>
+</html>
